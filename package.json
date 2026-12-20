@@ -24,7 +24,7 @@
     "serve": "dotenv -- node ./run-parcel.js serve",
     "start": "parcel",
     "build-lib": "parcel build ./src/lib/index.ts --dist-dir dist",
-    "clean": "rm -rf node_modules dist build yarn.lock .parcel-cache && yarn cache clean",
+    "clean": "rm -rf node_modules dist build .parcel-cache && yarn cache clean",
     "format": "prettier --write .",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
@@ -79,7 +79,8 @@
     "production": [
       ">0.2%",
       "not dead",
-      "not op_mini all"
+      "not op_mini all",
+      "safari 15"
     ],
     "development": [
       "last 1 chrome version",
@@ -88,7 +89,8 @@
     ]
   },
   "resolutions": {
-    "styled-components": "^5"
+    "styled-components": "^5",
+    "@lezer/lr": "1.4.13"
   },
   "devDependencies": {
     "@mui/material": "^6.1.6",

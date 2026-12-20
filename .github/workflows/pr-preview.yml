@@ -75,7 +75,7 @@ jobs:
           PUBLIC_URL: ${{ vars.PUBLIC_URL }}pr-preview-${{ github.event.number }}
           REACT_APP_FEATURES_API_URL: ${{ vars.REACT_APP_FEATURES_API_URL }}
         run: |
-          yarn
+          yarn install --frozen-lockfile
           CI=false yarn build
           echo "Syncing to s3://${{ vars.DEPLOYMENT_BUCKET }}${{ vars.PUBLIC_URL }}pr-preview-${{ github.event.number }}"
           aws s3 sync build/ s3://${{ vars.DEPLOYMENT_BUCKET }}${{ vars.PUBLIC_URL }}pr-preview-${{ github.event.number }}
