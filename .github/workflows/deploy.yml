@@ -72,7 +72,7 @@ jobs:
           PUBLIC_URL: ${{ vars.PUBLIC_URL }}
           REACT_APP_FEATURES_API_URL: ${{ vars.REACT_APP_FEATURES_API_URL }}
         run: |
-          yarn
+          yarn install --frozen-lockfile
           CI=false yarn build
       - name: Upload build folder
         uses: actions/upload-artifact@v4
